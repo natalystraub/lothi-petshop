@@ -1,3 +1,4 @@
+import Differentials from './components/Differentials'
 import Header from './components/Header'
 import About from './components/About'
 import Hero from './components/Hero'
@@ -13,6 +14,7 @@ function App() {
         <About />
         <Products />
         <Services />
+        <Differentials />
       </main>
     </div>
   )
