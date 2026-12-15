@@ -1,27 +1,38 @@
+import { BadgeCheck, Heart, PiggyBank } from 'lucide-react'
 import aboutImage from '../assets/session1.jpg'
+import { useI18n } from '../i18n/useI18n'
 
+/** Cards de valores: chave do texto em `t.about.values` e aparência do ícone. */
 const VALUE_PROPS = [
   {
-    title: 'Cuidado e carinho',
-    icon: 'favorite',
+    key: 'care',
+    icon: Heart,
     filled: true,
     iconWrapper: 'bg-primary-container text-primary',
   },
   {
-    title: 'Preços acessíveis',
-    icon: 'savings',
+    key: 'prices',
+    icon: PiggyBank,
     filled: false,
     iconWrapper: 'bg-secondary-container text-on-secondary-container',
   },
   {
-    title: 'Qualidade e confiança',
-    icon: 'verified',
-    filled: true,
+    key: 'quality',
+    icon: BadgeCheck,
+    filled: false,
     iconWrapper: 'bg-primary-container text-primary',
   },
-]
+] as const
 
+/**
+ * Seção "Quem somos" (`#quem-somos`): foto, texto institucional e os três
+ * cards de valores.
+ *
+ * @returns A seção sobre a loja.
+ */
 function About() {
+  const { t } = useI18n()
+
   return (
     <section
       id="quem-somos"
@@ -29,57 +40,46 @@ function About() {
     >
       <div className="max-w-[1280px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl lg:gap-gutter-2xl">
-          {/* About Image */}
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="rounded-xl overflow-hidden border border-outline-variant shadow-sm bg-surface">
               <img
                 src={aboutImage}
-                alt="Tutora sorridente abraçando com carinho seu cachorro em um ambiente acolhedor"
+                alt={t.about.imageAlt}
                 className="w-full aspect-[4/3] object-cover block"
               />
             </div>
           </div>
 
-          {/* About Copy & Value Props */}
           <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-md">
               <span className="font-label text-label-md text-primary uppercase tracking-wider">
-                Quem Somos
+                {t.about.label}
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-                Mais que uma pet shop, um lugar de cuidado.
+                {t.about.title}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
-                Na LOTHI PET, acreditamos que os pets fazem parte da família.
-                Por isso, reunimos produtos e serviços pensados para oferecer
-                bem-estar, carinho e praticidade no dia a dia de quem ama seus
-                animais.
+                {t.about.description}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
               {VALUE_PROPS.map((item) => (
                 <article
-                  key={item.title}
+                  key={item.key}
                   className="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm"
                 >
                   <span
                     className={`w-10 h-10 rounded-full ${item.iconWrapper} inline-flex items-center justify-center shrink-0`}
                   >
-                    <span
-                      className="material-symbols-outlined text-[20px]"
-                      style={
-                        item.filled
-                          ? { fontVariationSettings: "'FILL' 1" }
-                          : undefined
-                      }
+                    <item.icon
+                      size={20}
+                      fill={item.filled ? 'currentColor' : 'none'}
                       aria-hidden="true"
-                    >
-                      {item.icon}
-                    </span>
+                    />
                   </span>
                   <h3 className="font-title text-title-md text-on-surface">
-                    {item.title}
+                    {t.about.values[item.key]}
                   </h3>
                 </article>
               ))}

@@ -1,19 +1,35 @@
 import { useEffect, useRef } from 'react'
-import { type Product } from '../data/products'
+import { CircleCheck, MessageCircle, X } from 'lucide-react'
+import { type LocalizedProduct } from '../data/products'
 import { whatsappLink } from '../data/whatsapp'
+import { useI18n } from '../i18n/useI18n'
 
 type ProductModalProps = {
-  product: Product
+  product: LocalizedProduct
   onClose: () => void
 }
 
+/**
+ * Janela com os detalhes de um produto: foto, categoria, preço, descrição,
+ * especificações e botão do WhatsApp. Foca o botão de fechar ao abrir, fecha
+ * com Esc e trava a rolagem da página enquanto está aberta.
+ *
+ * @param props.product Produto exibido.
+ * @param props.onClose Chamada ao fechar por X, "Fechar", Esc ou clique no fundo.
+ * @returns O diálogo de detalhes do produto.
+ */
 function ProductModal({ product, onClose }: ProductModalProps) {
+  const { t } = useI18n()
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
-  // Foco no botão de fechar ao abrir, Esc fecha e a página não rola por baixo
   useEffect(() => {
     closeButtonRef.current?.focus()
 
+    /**
+     * Fecha o modal ao pressionar Esc.
+     *
+     * @param event Evento de teclado capturado no documento.
+     */
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
@@ -27,7 +43,7 @@ function ProductModal({ product, onClose }: ProductModalProps) {
   }, [onClose])
 
   const whatsappUrl = whatsappLink(
-    `Olá! Vi os detalhes de ${product.title} (${product.price}) e tenho interesse.`,
+    t.products.modal.whatsappMessage(product.title, product.price),
   )
 
   return (
@@ -42,24 +58,17 @@ function ProductModal({ product, onClose }: ProductModalProps) {
         onClick={(event) => event.stopPropagation()}
         className="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg max-w-2xl w-full overflow-hidden"
       >
-        {/* Close Icon Button */}
         <button
           ref={closeButtonRef}
           type="button"
-          aria-label="Fechar detalhes do produto"
+          aria-label={t.products.modal.closeLabel}
           onClick={onClose}
           className="absolute top-gutter-md right-gutter-md z-10 w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface inline-flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <span
-            className="material-symbols-outlined text-[20px]"
-            aria-hidden="true"
-          >
-            close
-          </span>
+          <X size={20} aria-hidden="true" />
         </button>
 
         <div className="grid grid-cols-1 sm:grid-cols-12">
-          {/* Product Image */}
           <div className="sm:col-span-5 bg-surface-container">
             <img
               src={product.image}
@@ -68,7 +77,6 @@ function ProductModal({ product, onClose }: ProductModalProps) {
             />
           </div>
 
-          {/* Product Details */}
           <div className="sm:col-span-7 p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs pr-gutter-xl">
               <span className="self-start inline-flex items-center px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
@@ -95,12 +103,7 @@ function ProductModal({ product, onClose }: ProductModalProps) {
                   key={spec}
                   className="flex items-start gap-gutter-xs font-body text-body-sm text-on-surface"
                 >
-                  <span
-                    className="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  >
-                    check_circle
-                  </span>
+                  <CircleCheck size={18} className="text-primary shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{spec}</span>
                 </li>
               ))}
@@ -113,20 +116,15 @@ function ProductModal({ product, onClose }: ProductModalProps) {
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  chat
-                </span>
-                <span>Tenho interesse</span>
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>{t.products.modal.interest}</span>
               </a>
               <button
                 type="button"
                 onClick={onClose}
                 className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-primary"
               >
-                <span>Fechar</span>
+                <span>{t.products.modal.close}</span>
               </button>
             </div>
           </div>
