@@ -1,7 +1,7 @@
 import heroImage from '../assets/hero.jpg'
+import { whatsappLink } from '../data/whatsapp'
 
-const WHATSAPP_URL =
-  'https://wa.me/5541999999999?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20LOTHI%20PET.'
+const WHATSAPP_URL = whatsappLink('Olá! Gostaria de falar com a LOTHI PET.')
 
 const HIGHLIGHTS = [
   { icon: 'shopping_bag', text: 'Produtos para cães e gatos' },

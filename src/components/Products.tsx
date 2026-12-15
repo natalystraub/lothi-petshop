@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { PRODUCTS, WHATSAPP_NUMBER, type Product } from '../data/products'
+import { PRODUCTS, type Product } from '../data/products'
+import { whatsappLink } from '../data/whatsapp'
 import ProductModal from './ProductModal'
 
 function Products() {
@@ -36,7 +37,7 @@ function Products() {
         {/* 5 Product Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
           {PRODUCTS.map((product) => {
-            const whatsappMessage = encodeURIComponent(
+            const whatsappUrl = whatsappLink(
               `Olá! Tenho interesse em ${product.title} (${product.price}).`,
             )
 
@@ -95,7 +96,7 @@ function Products() {
                       <span>Ver detalhes</span>
                     </button>
                     <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
+                      href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90"

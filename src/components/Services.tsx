@@ -1,7 +1,7 @@
 import banhoImage from '../assets/banho.jpg'
 import tosaImage from '../assets/tosa.jpg'
 import unhasImage from '../assets/corte-unhas.jpg'
-import { WHATSAPP_NUMBER } from '../data/products'
+import { whatsappLink } from '../data/whatsapp'
 
 const SERVICES = [
   {
@@ -88,7 +88,7 @@ function Services() {
                 </p>
                 <footer className="mt-auto pt-gutter-sm">
                   <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.whatsappText)}`}
+                    href={whatsappLink(service.whatsappText)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90"

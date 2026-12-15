@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { WHATSAPP_NUMBER, type Product } from '../data/products'
+import { type Product } from '../data/products'
+import { whatsappLink } from '../data/whatsapp'
 
 type ProductModalProps = {
   product: Product
@@ -25,7 +26,7 @@ function ProductModal({ product, onClose }: ProductModalProps) {
     }
   }, [onClose])
 
-  const whatsappMessage = encodeURIComponent(
+  const whatsappUrl = whatsappLink(
     `Olá! Vi os detalhes de ${product.title} (${product.price}) e tenho interesse.`,
   )
 
@@ -107,7 +108,7 @@ function ProductModal({ product, onClose }: ProductModalProps) {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-xs mt-auto">
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

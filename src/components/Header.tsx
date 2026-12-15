@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { whatsappLink } from '../data/whatsapp'
 
-const WHATSAPP_URL =
-  'https://wa.me/5541999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20LOTHI%20PET.'
+const WHATSAPP_URL = whatsappLink(
+  'Olá! Gostaria de saber mais sobre a LOTHI PET.',
+)
 
 const NAV_ITEMS = [
   { href: '#inicio', label: 'Início', icon: 'home' },

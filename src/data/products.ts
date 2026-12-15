@@ -4,8 +4,6 @@ import caminhaImage from '../assets/caminha.jpg'
 import brinquedoImage from '../assets/brinquedo.jpg'
 import higieneImage from '../assets/higiene.jpg'
 
-export const WHATSAPP_NUMBER = '5541999999999'
-
 export type Product = {
   id: string
   category: string
